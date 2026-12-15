@@ -1,0 +1,78 @@
+{
+  "plan": [
+    {
+      "host": "lab-linux",
+      "os": "linux",
+      "mounts": [
+        {
+          "protocol": "nfs",
+          "source": "files.lab:/research",
+          "mount": "/data",
+          "mode": "ro"
+        },
+        {
+          "protocol": "smb",
+          "source": "//files.lab/team",
+          "mount": "/team",
+          "mode": "rw"
+        },
+        {
+          "protocol": "iscsi",
+          "source": "iqn.2026-01.test.example:lab/lun/0",
+          "mount": "/scratch",
+          "mode": "rw"
+        }
+      ]
+    },
+    {
+      "host": "lab-windows",
+      "os": "windows",
+      "mounts": [
+        {
+          "protocol": "smb",
+          "source": "//files.lab/team",
+          "mount": "R:",
+          "mode": "any"
+        }
+      ]
+    }
+  ],
+  "observed": [
+    {
+      "host": "lab-linux",
+      "os": "linux",
+      "mounts": [
+        {
+          "protocol": "nfs",
+          "source": "files.lab:/research",
+          "mount": "/data",
+          "mode": "ro"
+        },
+        {
+          "protocol": "cifs",
+          "source": "//files.lab/team",
+          "mount": "/team",
+          "mode": "rw"
+        },
+        {
+          "protocol": "iscsi",
+          "source": "iqn.2026-01.test.example:lab/lun/0",
+          "mount": "/scratch",
+          "mode": "rw"
+        }
+      ]
+    },
+    {
+      "host": "lab-windows",
+      "os": "windows",
+      "mounts": [
+        {
+          "protocol": "smb",
+          "source": "\\\\FILES.LAB\\Team",
+          "mount": "r:",
+          "mode": "unknown"
+        }
+      ]
+    }
+  ]
+}
